@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>นาฬิกาชีวิต (Body Clock) — กิจกรรมชีวิตกับการบูรณาการศาสตร์แห่งร่างกาย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1c2541;
+    --dusk:#6c63a6;
+    --dawn:#f4a384;
+    --day:#ffc857;
+    --cream:#fbf6ee;
+    --teal:#3f9a8d;
+    --ink:#23263a;
+    --line:#e7ddcb;
+    --card:#ffffff;
+    --good:#3f9a8d;
+    --bad:#e0633f;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Sarabun", sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:60px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(120deg, var(--night) 0%, var(--dusk) 48%, var(--dawn) 78%, var(--day) 100%);
+    color:#fff;
+    padding:54px 22px 70px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 85% 20%, rgba(255,255,255,0.18), transparent 45%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:"Kanit", sans-serif;
+    font-size:.8rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    opacity:.8;
+    margin:0 0 10px;
+  }
+  .hero h1{
+    font-family:"Kanit", sans-serif;
+    font-weight:800;
+    font-size:clamp(2rem, 7vw, 3.1rem);
+    margin:0 0 6px;
+    line-height:1.15;
+  }
+  .hero h1 span{
+    display:block;
+    font-weight:500;
+    font-size:.5em;
+    opacity:.85;
+    letter-spacing:.05em;
+    margin-top:6px;
+  }
+  .hero p.lead{
+    max-width:560px;
+    font-size:1.02rem;
+    opacity:.95;
+    margin-top:18px;
+  }
+
+  /* clock dial */
+  .dial-wrap{
+    position:relative;
+    width:min(58vw, 230px);
+    margin:34px auto 0;
+  }
+  .dial-wrap svg{ width:100%; display:block; }
+  .dial-wrap .dial-caption{
+    text-align:center;
+    font-family:"Kanit", sans-serif;
+    font-size:.78rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.8;
+    margin-top:10px;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{ max-width:760px; margin:0 auto; padding:0 18px; }
+
+  .section{ margin-top:48px; }
+  .section h2{
+    font-family:"Kanit", sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--night);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0 0 18px;
+  }
+  .section h2 .num{
+    font-family:"Kanit", sans-serif;
+    font-weight:800;
+    font-size:.85rem;
+    color:#fff;
+    background:var(--teal);
+    border-radius:999px;
+    width:32px;height:32px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-bottom:14px;
+    box-shadow:0 2px 10px rgba(28,37,65,0.04);
+  }
+  .card h3{
+    font-family:"Kanit", sans-serif;
+    font-size:1.05rem;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .card p{ margin:6px 0; font-size:.97rem; }
+  .card ul{ margin:8px 0; padding-left:22px; font-size:.97rem; }
+  .card li{ margin:4px 0; }
+
+  .tag{
+    display:inline-block;
+    font-family:"Kanit", sans-serif;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    font-weight:600;
+    padding:3px 11px;
+    border-radius:999px;
+    background:rgba(63,154,141,0.12);
+    color:var(--teal);
+    margin-bottom:8px;
+  }
+
+  /* organ clock table */
+  .organ-table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+  .organ-table th, .organ-table td{
+    border-bottom:1px solid var(--line);
+    text-align:left;
+    padding:9px 8px;
+    vertical-align:top;
+  }
+  .organ-table th{
+    font-family:"Kanit", sans-serif;
+    color:var(--night);
+    font-size:.85rem;
+    letter-spacing:.04em;
+  }
+  .organ-table td:first-child{
+    white-space:nowrap;
+    font-weight:600;
+    color:var(--teal);
+    font-family:"Kanit", sans-serif;
+  }
+
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media (max-width:560px){
+    .two-col{ grid-template-columns:1fr; }
+  }
+  .two-col .card.west{ border-left:5px solid var(--dusk); }
+  .two-col .card.east{ border-left:5px solid var(--dawn); }
+
+  /* ---------- EXERCISES ---------- */
+  .ex-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .ex-card .q-num{
+    font-family:"Kanit", sans-serif;
+    font-weight:700;
+    color:var(--night);
+    margin-bottom:8px;
+  }
+  .ex-card .q-text{ font-size:.98rem; margin-bottom:10px; }
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:8px 10px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.94rem;
+    transition:background .15s, outline .15s;
+  }
+  .opt:hover{ background:#f4efe3; }
+  .opt input{ margin-top:3px; flex-shrink:0; }
+  .opt.correct{ background:rgba(63,154,141,0.14); outline:1px solid rgba(63,154,141,0.4); }
+  .opt.wrong{ background:rgba(224,99,63,0.12); outline:1px solid rgba(224,99,63,0.35); }
+
+  .tf-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+    padding:8px 6px;
+    border-bottom:1px dashed var(--line);
+    font-size:.95rem;
+    border-radius:10px;
+  }
+  .tf-row:last-child{ border-bottom:none; }
+  .tf-row.correct{ background:rgba(63,154,141,0.1); }
+  .tf-row.wrong{ background:rgba(224,99,63,0.1); }
+  .tf-choices{ display:flex; gap:14px; flex-shrink:0; font-family:"Kanit", sans-serif; font-size:.85rem; }
+  .tf-choices label{ display:flex; align-items:center; gap:4px; cursor:pointer; }
+
+  .fill-line{
+    border:none;
+    border-bottom:2px solid var(--teal);
+    background:transparent;
+    font-family:"Sarabun", sans-serif;
+    font-size:.97rem;
+    padding:4px 6px;
+    width:100%;
+    max-width:340px;
+    color:var(--ink);
+  }
+  .fill-line:focus{ outline:none; border-bottom-color:var(--night); }
+  .fill-line.correct{ border-bottom-color:var(--good); background:rgba(63,154,141,0.08); }
+  .fill-line.wrong{ border-bottom-color:var(--bad); background:rgba(224,99,63,0.08); }
+
+  .match-table{ width:100%; border-collapse:collapse; font-size:.93rem; }
+  .match-table th, .match-table td{ padding:8px 6px; border-bottom:1px solid var(--line); }
+  .match-table th{ font-family:"Kanit", sans-serif; text-align:left; color:var(--night); }
+  .match-table select{
+    font-family:"Sarabun", sans-serif;
+    padding:6px 8px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:#fff;
+    width:100%;
+  }
+  .match-table select.correct{ border-color:var(--good); background:rgba(63,154,141,0.08); }
+  .match-table select.wrong{ border-color:var(--bad); background:rgba(224,99,63,0.08); }
+
+  .feedback-note{
+    font-family:"Kanit", sans-serif;
+    font-size:.78rem;
+    font-weight:600;
+    margin-top:6px;
+  }
+  .feedback-note.correct{ color:var(--good); }
+  .feedback-note.wrong{ color:var(--bad); }
+
+  /* answer reveal */
+  .ans-toggle{
+    margin-top:14px;
+    font-family:"Kanit", sans-serif;
+    font-weight:600;
+    font-size:.85rem;
+    letter-spacing:.04em;
+    color:var(--teal);
+    background:rgba(63,154,141,0.1);
+    border:1px solid rgba(63,154,141,0.25);
+    border-radius:999px;
+    padding:9px 18px;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .ans-toggle:hover{ background:rgba(63,154,141,0.2); }
+  .ans-box{
+    display:none;
+    margin-top:12px;
+    padding:14px 16px;
+    background:#f3f8f6;
+    border:1px solid rgba(63,154,141,0.3);
+    border-radius:12px;
+    font-size:.92rem;
+  }
+  .ans-box.show{ display:block; }
+  .ans-box b{ color:var(--teal); }
+
+  /* student info form */
+  .info-card{
+    background:var(--night);
+    color:#fff;
+    border-radius:16px;
+    padding:20px 22px;
+    margin-bottom:20px;
+  }
+  .info-card h3{
+    font-family:"Kanit", sans-serif;
+    margin:0 0 4px;
+    font-size:1.05rem;
+  }
+  .info-card p{ margin:0 0 14px; font-size:.85rem; opacity:.8; }
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .info-grid .full{ grid-column:1 / -1; }
+  @media (max-width:480px){
+    .info-grid{ grid-template-columns:1fr; }
+  }
+  .info-grid label{
+    display:block;
+    font-family:"Kanit", sans-serif;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    opacity:.85;
+    margin-bottom:5px;
+  }
+  .info-grid input{
+    width:100%;
+    font-family:"Sarabun", sans-serif;
+    font-size:.95rem;
+    padding:9px 11px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.25);
+    background:rgba(255,255,255,0.08);
+    color:#fff;
+  }
+  .info-grid input::placeholder{ color:rgba(255,255,255,0.45); }
+  .info-grid input:focus{ outline:none; border-color:var(--day); background:rgba(255,255,255,0.14); }
+
+  /* section-level check all */
+  .check-all{
+    display:block;
+    width:100%;
+    text-align:center;
+    font-family:"Kanit", sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    color:#fff;
+    background:var(--teal);
+    border:none;
+    border-radius:14px;
+    padding:16px 18px;
+    cursor:pointer;
+    margin-top:10px;
+    letter-spacing:.04em;
+    transition:background .15s, opacity .15s;
+  }
+  .check-all:hover{ background:#358a7e; }
+  .check-all:disabled{ opacity:.6; cursor:not-allowed; }
+
+  .score-box{
+    display:none;
+    margin-top:18px;
+    padding:22px;
+    border-radius:18px;
+    background:linear-gradient(120deg, var(--night), var(--dusk));
+    color:#fff;
+    text-align:center;
+  }
+  .score-box.show{ display:block; }
+  .score-box .score-num{
+    font-family:"Kanit", sans-serif;
+    font-weight:800;
+    font-size:2.6rem;
+    line-height:1;
+    margin:6px 0;
+  }
+  .score-box .score-label{
+    font-family:"Kanit", sans-serif;
+    font-size:.8rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.8;
+  }
+  .score-box .score-note{
+    font-size:.85rem;
+    opacity:.9;
+    margin-top:8px;
+  }
+  .submit-status{
+    text-align:center;
+    font-family:"Kanit", sans-serif;
+    font-size:.85rem;
+    margin-top:10px;
+    min-height:1.2em;
+  }
+  .submit-status.ok{ color:var(--good); }
+  .submit-status.err{ color:var(--bad); }
+
+  footer{
+    text-align:center;
+    font-family:"Kanit", sans-serif;
+    font-size:.8rem;
+    color:#9b937f;
+    margin-top:60px;
+    letter-spacing:.06em;
+  }
+
+  /* progress dots in nav */
+  .nav-strip{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:rgba(251,246,238,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:10px 18px;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    font-family:"Kanit", sans-serif;
+    font-size:.78rem;
+  }
+  .nav-strip a{
+    flex-shrink:0;
+    text-decoration:none;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    white-space:nowrap;
+  }
+  .nav-strip a:active{ background:var(--day); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="eyebrow">วิชา กิจกรรมชีวิตกับการบูรณาการศาสตร์แห่งร่างกาย</p>
+  <h1>นาฬิกาชีวิต
+    <span>Body Clock · Circadian Rhythm — ใบความรู้ + แบบฝึกหัดออนไลน์</span>
+  </h1>
+  <p class="lead">
+    ทำความรู้จักกับนาฬิกาชีวภาพในร่างกายของเรา ตั้งแต่สมองส่วนที่ควบคุมเวลา
+    ไปจนถึงการทำงานของอวัยวะในแต่ละช่วงเวลา และฝึกทำแบบฝึกหัดท้ายชีท
+    กดตรวจคำตอบเพื่อดูคะแนนและเฉลยได้ทันที
+  </p>
+
+  <div class="dial-wrap">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+      <!-- day half -->
+      <path d="M100 8 A92 92 0 0 1 100 192 L100 100 Z" fill="rgba(255,200,87,0.28)"/>
+      <!-- night half -->
+      <path d="M100 8 A92 92 0 0 0 100 192 L100 100 Z" fill="rgba(28,37,65,0.35)"/>
+      <!-- hour ticks -->
+      <g stroke="rgba(255,255,255,0.55)" stroke-width="1.5">
+        <line x1="100" y1="8" x2="100" y2="20"/>
+        <line x1="192" y1="100" x2="180" y2="100"/>
+        <line x1="100" y1="192" x2="100" y2="180"/>
+        <line x1="8" y1="100" x2="20" y2="100"/>
+      </g>
+      <text x="100" y="24" fill="#fff" font-family="Kanit" font-size="10" text-anchor="middle">12:00</text>
+      <text x="100" y="184" fill="#fff" font-family="Kanit" font-size="10" text-anchor="middle">00:00</text>
+      <text x="175" y="104" fill="#fff" font-family="Kanit" font-size="10" text-anchor="middle">18:00</text>
+      <text x="25" y="104" fill="#fff" font-family="Kanit" font-size="10" text-anchor="middle">06:00</text>
+      <!-- sun + moon -->
+      <circle cx="138" cy="65" r="9" fill="#ffc857"/>
+      <circle cx="62" cy="135" r="7" fill="#cfd6f0"/>
+      <circle cx="100" cy="100" r="3" fill="#fff"/>
+    </svg>
+    <p class="dial-caption">SCN · Suprachiasmatic Nucleus</p>
+  </div>
+</div>
+
+<div class="nav-strip">
+  <a href="#sec1">① นาฬิกาชีวิตคืออะไร</a>
+  <a href="#sec2">② ตะวันตก-ตะวันออก</a>
+  <a href="#sec3">③ นาฬิกาอวัยวะ</a>
+  <a href="#sec4">④ การนอน & Jet lag</a>
+  <a href="#ex1">📝 แบบฝึกหัด</a>
+</div>
+
+<div class="wrap">
+
+  <!-- SECTION 1 -->
+  <section class="section" id="sec1">
+    <h2><span class="num">1</span>นาฬิกาชีวิต (Body Clock) คืออะไร</h2>
+
+    <div class="card">
+      <p>
+        นาฬิกาชีวิต หรือ นาฬิกาชีวภาพ (Biological Clock) คือระบบที่ควบคุมการทำงาน
+        ของร่างกายให้เป็นไปตามรอบเวลา เช่น การตื่น การนอน การหลั่งฮอร์โมน
+        และการเปลี่ยนแปลงของอุณหภูมิร่างกาย
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">ศูนย์ควบคุม</span>
+      <h3>กลุ่มเซลล์ SCN (Suprachiasmatic Nucleus)</h3>
+      <ul>
+        <li>อยู่ในสมองส่วน <b>ไฮโปทาลามัส (Hypothalamus)</b></li>
+        <li>ทำงานภายใต้การควบคุมของ <b>ยีนเวลา (Clock Genes)</b></li>
+        <li>รับข้อมูลแสง–มืดจากดวงตา แล้วส่งสัญญาณ "SCN" ไปควบคุมระบบฮอร์โมน
+          อุณหภูมิ และการทำงานของร่างกายส่วนต่าง ๆ</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">ผลลัพธ์</span>
+      <h3>จังหวะเซอร์คาเดียน (Circadian Rhythm)</h3>
+      <p>
+        เมื่อร่างกายได้รับแสงและอุณหภูมิที่เหมาะสม ระบบต่าง ๆ จะเริ่มทำงาน
+        เป็นรอบประจำวันที่เรียกว่า <b>จังหวะเซอร์คาเดียน</b> ซึ่งเป็นพื้นฐานของ
+        "นาฬิกาชีวิต" ที่เราพูดถึง
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section" id="sec2">
+    <h2><span class="num">2</span>นาฬิกาชีวิตแบบตะวันตก vs ตะวันออก</h2>
+    <div class="two-col">
+      <div class="card west">
+        <span class="tag">มุมมองสรีรวิทยา</span>
+        <h3>แบบตะวันตก</h3>
+        <p>
+          อธิบายการเปลี่ยนแปลงของ <b>ร่างกาย ฮอร์โมน ความดันโลหิต</b>
+          และกิจกรรมภายใน–ภายนอกร่างกายในแต่ละช่วงเวลา เช่น
+          อุณหภูมิร่างกายต่ำสุดช่วงเช้ามืด หรือความดันโลหิตสูงสุดช่วงเย็น
+        </p>
+      </div>
+      <div class="card east">
+        <span class="tag">มุมมองการแพทย์แผนตะวันออก</span>
+        <h3>แบบตะวันออก</h3>
+        <p>
+          อธิบาย <b>กิจกรรมที่ควรทำ</b> และ <b>การทำงานของอวัยวะ</b>
+          ในแต่ละช่วงเวลา เช่น ช่วงที่ควรนอน ช่วงที่อวัยวะใดทำงานเด่นที่สุด
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ORGAN CLOCK -->
+  <section class="section" id="sec3">
+    <h2><span class="num">3</span>นาฬิกาอวัยวะ (แบบตะวันออก)</h2>
+    <div class="card">
+      <p>แต่ละช่วงเวลา 2 ชั่วโมงจะมีอวัยวะที่ทำงาน "เด่น" ที่สุด ดังตาราง:</p>
+      <table class="organ-table">
+        <tr><th>ช่วงเวลา</th><th>อวัยวะ / ระบบเด่น</th><th>สิ่งที่ควรทำ / ไม่ควรทำ</th></tr>
+        <tr><td>01.00–03.00</td><td>ตับ</td><td>ควรนอนหลับสนิท ช่วยบำรุงตับและเลือด</td></tr>
+        <tr><td>03.00–05.00</td><td>ปอด</td><td>เลือดและพลังถูกส่งไปฟอกที่ปอด</td></tr>
+        <tr><td>05.00–07.00</td><td>ลำไส้ใหญ่</td><td>ช่วงขับถ่ายอุจจาระ ควรดื่มน้ำอุ่น</td></tr>
+        <tr><td>07.00–09.00</td><td>กระเพาะอาหาร</td><td>ช่วงที่ควรทานอาหารเช้า</td></tr>
+        <tr><td>09.00–11.00</td><td>ม้าม</td><td>ช่วงเรียน/ทำงานอย่างมีประสิทธิภาพ</td></tr>
+        <tr><td>11.00–13.00</td><td>หัวใจ</td><td>หลีกเลี่ยงความเครียด พักผ่อนสมอง</td></tr>
+        <tr><td>15.00–17.00</td><td>ปอด (ขับเคลื่อนพลังลงล่าง)</td><td>ออกกำลังกายให้เหงื่อออกบ้าง</td></tr>
+        <tr><td>17.00–19.00</td><td>ไต</td><td>ช่วงสะสมพลังงาน ปรับสมดุลร่างกาย</td></tr>
+        <tr><td>19.00–21.00</td><td>ระบบไหลเวียนเลือด</td><td>ช่วงผ่อนคลาย เตรียมพักผ่อน</td></tr>
+        <tr><td>21.00–23.00</td><td>ระบบความร้อนของร่างกาย</td><td>ควรเริ่มเตรียมตัวเข้านอน</td></tr>
+        <tr><td>23.00–01.00</td><td>ถุงน้ำดี</td><td>ห้ามกินอาหาร / ควรนอนหลับลึก</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section" id="sec4">
+    <h2><span class="num">4</span>นาฬิกาชีวิตกับการนอนหลับ & Jet lag</h2>
+
+    <div class="card">
+      <span class="tag">ความผิดปกติ</span>
+      <h3>Circadian Rhythm Disorder</h3>
+      <p>
+        เมื่อนาฬิกาชีวิตทำงานผิดปกติ จะส่งผลต่อ <b>เวลาเข้านอน ระยะเวลานอน
+        และคุณภาพการนอน</b> ปัจจัยที่เกี่ยวข้อง ได้แก่ แสง อายุ โรคภัย และ
+        พฤติกรรมการตื่น–นอน โดยเฉพาะผู้ที่ทำงานเป็นกะ เช่น แพทย์ พยาบาล
+        นักบิน พนักงานต้อนรับบนเครื่องบิน และพนักงานรักษาความปลอดภัย
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="tag">วิธีดูแล</span>
+      <h3>แนวทางช่วยให้นาฬิกาชีวิตทำงานได้ดี</h3>
+      <ul>
+        <li>นอนให้เป็นเวลาเดียวกันทั้งวันทำงานและวันหยุด</li>
+        <li>จัดห้องนอนให้มืดและเงียบ เพื่อช่วยให้หลับง่ายขึ้น</li>
+        <li>ผู้ทำงานเป็นกะควรมีวันพักอย่างน้อย 1 วันเมื่อเปลี่ยนกะ</li>
+        <li>หมุนกะไป "ข้างหน้า" (เช้า → บ่าย → ดึก) จะปรับตัวง่ายกว่าสลับไปมา</li>
+        <li>กะบ่ายควรทานอาหารหลักก่อนเข้างาน 1–2 ชม. ส่วนกะดึกควรทานเช้าหลังออกกะแบบไม่มากเกินไป</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">เมื่อเดินทางข้ามโซนเวลา</span>
+      <h3>Jet Lag และวิธีลดอาการ</h3>
+      <p>
+        อาการ Jet lag เกิดจากนาฬิกาชีวิตปรับตัวไม่ทันโซนเวลาใหม่
+        ทำให้เมลาโทนินหลั่งผิดเวลา เกิดอาการอ่อนเพลีย เวียนศีรษะ
+        อารมณ์แปรปรวน และนอนไม่หลับ
+      </p>
+      <ul>
+        <li><b>เดินทางไปทิศตะวันตก</b> → ปรับเวลานอนให้ "ช้าลง" วันละ ~1 ชม. ติดต่อกัน 2–3 วัน</li>
+        <li><b>เดินทางไปทิศตะวันออก</b> → ปรับเวลานอนให้ "เร็วขึ้น" วันละ ~1 ชม. ติดต่อกัน 2–3 วัน</li>
+      </ul>
+      <p>โดยทั่วไป การเดินทางไปทิศตะวันตกจะส่งผลต่อร่างกายน้อยกว่าทิศตะวันออก</p>
+    </div>
+  </section>
+
+  <!-- ================= EXERCISES ================= -->
+  <section class="section" id="ex1">
+    <h2><span class="num">📝</span>แบบฝึกหัดท้ายบท</h2>
+
+    <!-- STUDENT INFO -->
+    <div class="info-card">
+      <h3>ข้อมูลผู้ทำแบบฝึกหัด</h3>
+      <p>กรอกให้ครบก่อนกด "ตรวจคำตอบและส่งคะแนน" ด้านล่างสุด</p>
+      <div class="info-grid">
+        <div class="full">
+          <label for="stuName">ชื่อ–นามสกุล *</label>
+          <input type="text" id="stuName" placeholder="เช่น สมชาย ใจดี">
+        </div>
+        <div>
+          <label for="stuRoom">ชั้น/ห้อง *</label>
+          <input type="text" id="stuRoom" placeholder="เช่น ม.5/1">
+        </div>
+        <div>
+          <label for="stuNo">เลขที่ *</label>
+          <input type="number" id="stuNo" placeholder="เช่น 12" min="1">
+        </div>
+        <div class="full">
+          <label for="stuDate">วันที่ทำแบบฝึกหัด *</label>
+          <input type="date" id="stuDate">
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:.92rem; color:#6c6457; margin-top:-8px;">
+      ทำให้ครบทุกข้อ แล้วเลื่อนลงไปกดปุ่ม "ตรวจคำตอบ" ที่ท้ายแบบฝึกหัด
+      ระบบจะคำนวณคะแนนตอนที่ 1–4 ให้อัตโนมัติ (รวม 18 คะแนน) พร้อมเปิดเฉลยทุกตอน
+      ส่วนตอนที่ 5 เป็นคำถามอธิบาย ให้เขียนคำตอบไว้แล้วครูจะตรวจเพิ่มเติม
+    </p>
+
+    <!-- PART A: MULTIPLE CHOICE -->
+    <h3 style="font-family:'Kanit',sans-serif; color:var(--night); margin-top:28px;">
+      ตอนที่ 1 — ปรนัย เลือกคำตอบที่ถูกต้องที่สุด (6 คะแนน)
+    </h3>
+
+    <div class="ex-card">
+      <div class="q-num">1.</div>
+      <div class="q-text">กลุ่มเซลล์ที่ทำหน้าที่เป็นศูนย์ควบคุมนาฬิกาชีวิตในสมองคือ</div>
+      <label class="opt"><input type="radio" name="q1" value="0"> ก. ไฮโปทาลามัส</label>
+      <label class="opt"><input type="radio" name="q1" value="1"> ข. ซูพราไคแอสมาติกนิวเคลียส (SCN)</label>
+      <label class="opt"><input type="radio" name="q1" value="2"> ค. ต่อมไพเนียล</label>
+      <label class="opt"><input type="radio" name="q1" value="3"> ง. เซลล์ประสาทตา</label>
+      <div class="feedback-note" id="fb-q1"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="q-num">2.</div>
+      <div class="q-text">รอบการทำงานของร่างกายตามแสง–มืดในแต่ละวัน เรียกว่าอะไร</div>
+      <label class="opt"><input type="radio" name="q2" value="0"> ก. Jet lag</label>
+      <label class="opt"><input type="radio" name="q2" value="1"> ข. Clock Gene</label>
+      <label class="opt"><input type="radio" name="q2" value="2"> ค. Circadian Rhythm</label>
+      <label class="opt"><input type="radio" name="q2" value="3"> ง. Melatonin Cycle</label>
+      <div class="feedback-note" id="fb-q2"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="q-num">3.</div>
+      <div class="q-text">ข้อใดเป็นจุดเด่นของ "นาฬิกาชีวิตแบบตะวันออก"</div>
+      <label class="opt"><input type="radio" name="q3" value="0"> ก. อธิบายระดับฮอร์โมนและความดันโลหิตในแต่ละช่วงเวลา</label>
+      <label class="opt"><input type="radio" name="q3" value="1"> ข. อธิบายกิจกรรมที่ควรทำและอวัยวะที่ทำงานเด่นในแต่ละช่วงเวลา</label>
+      <label class="opt"><input type="radio" name="q3" value="2"> ค. ใช้วัดอุณหภูมิร่างกายเพียงอย่างเดียว</label>
+      <label class="opt"><input type="radio" name="q3" value="3"> ง. ใช้ได้กับผู้ทำงานเป็นกะเท่านั้น</label>
+      <div class="feedback-note" id="fb-q3"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="q-num">4.</div>
+      <div class="q-text">ตามนาฬิกาอวัยวะ ช่วงเวลาที่ "ถุงน้ำดี" ทำงานเด่นที่สุด และควรนอนหลับให้สนิท คือช่วงใด</div>
+      <label class="opt"><input type="radio" name="q4" value="0"> ก. 07.00–09.00 น.</label>
+      <label class="opt"><input type="radio" name="q4" value="1"> ข. 15.00–17.00 น.</label>
+      <label class="opt"><input type="radio" name="q4" value="2"> ค. 23.00–01.00 น.</label>
+      <label class="opt"><input type="radio" name="q4" value="3"> ง. 05.00–07.00 น.</label>
+      <div class="feedback-note" id="fb-q4"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="q-num">5.</div>
+      <div class="q-text">บุคคลในอาชีพใดมีแนวโน้มเกิดความแปรปรวนของนาฬิกาชีวิตได้มากที่สุด</div>
+      <label class="opt"><input type="radio" name="q5" value="0"> ก. ครูสอนวิชาชีววิทยา</label>
+      <label class="opt"><input type="radio" name="q5" value="1"> ข. นักบินที่ต้องบินข้ามทวีปบ่อย ๆ</label>
+      <label class="opt"><input type="radio" name="q5" value="2"> ค. นักเขียนที่ทำงานจากบ้าน</label>
+      <label class="opt"><input type="radio" name="q5" value="3"> ง. นักเรียนที่เข้าเรียนเวลาเดิมทุกวัน</label>
+      <div class="feedback-note" id="fb-q5"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="q-num">6.</div>
+      <div class="q-text">การเดินทางไป "ทิศตะวันออก" ควรปรับเวลานอนอย่างไรเพื่อลด Jet lag</div>
+      <label class="opt"><input type="radio" name="q6" value="0"> ก. ปรับให้นอนช้าลงวันละ 1 ชั่วโมง</label>
+      <label class="opt"><input type="radio" name="q6" value="1"> ข. ปรับให้นอนเร็วขึ้นวันละ 1 ชั่วโมง</label>
+      <label class="opt"><input type="radio" name="q6" value="2"> ค. นอนดึกที่สุดก่อนเดินทาง 1 วัน</label>
+      <label class="opt"><input type="radio" name="q6" value="3"> ง. ไม่ต้องปรับ เพราะร่างกายปรับเองทันที</label>
+      <div class="feedback-note" id="fb-q6"></div>
+    </div>
+
+    <button class="ans-toggle" onclick="toggle('ansA')">📖 ดูเฉลยตอนที่ 1</button>
+    <div class="ans-box" id="ansA">
+      <p><b>1. ข</b> — SCN (Suprachiasmatic Nucleus) เป็นกลุ่มเซลล์ในไฮโปทาลามัสที่ทำหน้าที่ควบคุมนาฬิกาชีวิตโดยตรง</p>
+      <p><b>2. ค</b> — Circadian Rhythm คือรอบการทำงานของร่างกายในแต่ละวันที่ตอบสนองต่อแสง–มืด</p>
+      <p><b>3. ข</b> — นาฬิกาชีวิตแบบตะวันออกเน้นกิจกรรมที่ควรทำและอวัยวะที่ทำงานเด่นในแต่ละช่วงเวลา ส่วนแบบตะวันตกเน้นฮอร์โมน/ความดัน/อุณหภูมิ</p>
+      <p><b>4. ค</b> — ช่วง 23.00–01.00 น. เป็นช่วงของถุงน้ำดี ห้ามกินอาหารและควรนอนหลับให้สนิท</p>
+      <p><b>5. ข</b> — งานที่ต้องบินข้ามโซนเวลาบ่อย ๆ ทำให้สมองสับสนเรื่องกลางวัน–กลางคืน เกิด Jet lag ได้ง่าย</p>
+      <p><b>6. ข</b> — เดินทางไปทิศตะวันออก ควรปรับเวลานอนให้ "เร็วขึ้น" วันละประมาณ 1 ชั่วโมง ติดต่อกัน 2–3 วัน</p>
+    </div>
+
+    <!-- PART B: TRUE/FALSE -->
+    <h3 style="font-family:'Kanit',sans-serif; color:var(--night); margin-top:34px;">
+      ตอนที่ 2 — ถูก/ผิด (5 คะแนน)
+    </h3>
+    <div class="ex-card">
+      <div class="tf-row" id="row-tf1">
+        <span>1) แสงสว่างเป็นปัจจัยสำคัญที่กระตุ้นการทำงานของ SCN</span>
+        <span class="tf-choices"><label><input type="radio" name="tf1" value="T">ถูก</label><label><input type="radio" name="tf1" value="F">ผิด</label></span>
+      </div>
+      <div class="tf-row" id="row-tf2">
+        <span>2) เมลาโทนินเป็นฮอร์โมนที่ช่วยในการตื่นตัวระหว่างวัน</span>
+        <span class="tf-choices"><label><input type="radio" name="tf2" value="T">ถูก</label><label><input type="radio" name="tf2" value="F">ผิด</label></span>
+      </div>
+      <div class="tf-row" id="row-tf3">
+        <span>3) ผู้ที่ทำงานเป็นกะควรหมุนกะแบบสลับไป–มาเพื่อให้ร่างกายตื่นตัวอยู่เสมอ</span>
+        <span class="tf-choices"><label><input type="radio" name="tf3" value="T">ถูก</label><label><input type="radio" name="tf3" value="F">ผิด</label></span>
+      </div>
+      <div class="tf-row" id="row-tf4">
+        <span>4) การเดินทางไปทิศตะวันตกมักส่งผลต่อร่างกายน้อยกว่าทิศตะวันออก</span>
+        <span class="tf-choices"><label><input type="radio" name="tf4" value="T">ถูก</label><label><input type="radio" name="tf4" value="F">ผิด</label></span>
+      </div>
+      <div class="tf-row" id="row-tf5">
+        <span>5) ตามนาฬิกาอวัยวะ ช่วง 05.00–07.00 น. เป็นช่วงเวลาที่เหมาะกับการขับถ่าย</span>
+        <span class="tf-choices"><label><input type="radio" name="tf5" value="T">ถูก</label><label><input type="radio" name="tf5" value="F">ผิด</label></span>
+      </div>
+    </div>
+
+    <button class="ans-toggle" onclick="toggle('ansB')">📖 ดูเฉลยตอนที่ 2</button>
+    <div class="ans-box" id="ansB">
+      <p><b>1. ถูก</b> — แสง/มืดที่รับผ่านดวงตาเป็นสัญญาณหลักที่ SCN ใช้ปรับนาฬิกาชีวิต</p>
+      <p><b>2. ผิด</b> — เมลาโทนินเป็นฮอร์โมนช่วยการนอนหลับ ไม่ใช่ฮอร์โมนกระตุ้นการตื่นตัว</p>
+      <p><b>3. ผิด</b> — การหมุนกะที่ดีควรหมุนไป "ข้างหน้า" (เช้า→บ่าย→ดึก) ตามลำดับ การสลับไป–มาทำให้ปรับตัวยากกว่า</p>
+      <p><b>4. ถูก</b> — โดยทั่วไปการเดินทางไปทิศตะวันตกส่งผลต่อร่างกายน้อยกว่าทิศตะวันออก</p>
+      <p><b>5. ถูก</b> — ตามนาฬิกาอวัยวะ ช่วง 05.00–07.00 น. เป็นช่วงที่ลำไส้ใหญ่ทำงานเด่น เหมาะกับการขับถ่าย</p>
+    </div>
+
+    <!-- PART C: MATCHING -->
+    <h3 style="font-family:'Kanit',sans-serif; color:var(--night); margin-top:34px;">
+      ตอนที่ 3 — จับคู่ช่วงเวลากับอวัยวะ/ระบบเด่น (4 คะแนน)
+    </h3>
+    <div class="ex-card">
+      <p style="font-size:.92rem; margin-top:0;">เลือกอวัยวะ/ระบบที่ตรงกับช่วงเวลาให้ถูกต้อง</p>
+      <table class="match-table">
+        <tr><th>ช่วงเวลา</th><th>เลือกคำตอบ</th></tr>
+        <tr>
+          <td>01.00–03.00 น.</td>
+          <td>
+            <select name="m1" id="m1">
+              <option value="">— เลือก —</option>
+              <option value="ตับ">ตับ</option>
+              <option value="ปอด">ปอด</option>
+              <option value="หัวใจ">หัวใจ</option>
+              <option value="ไต">ไต</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>07.00–09.00 น.</td>
+          <td>
+            <select name="m2" id="m2">
+              <option value="">— เลือก —</option>
+              <option value="กระเพาะอาหาร">กระเพาะอาหาร</option>
+              <option value="ลำไส้ใหญ่">ลำไส้ใหญ่</option>
+              <option value="ม้าม">ม้าม</option>
+              <option value="ถุงน้ำดี">ถุงน้ำดี</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>11.00–13.00 น.</td>
+          <td>
+            <select name="m3" id="m3">
+              <option value="">— เลือก —</option>
+              <option value="หัวใจ">หัวใจ</option>
+              <option value="ปอด">ปอด</option>
+              <option value="ไต">ไต</option>
+              <option value="ตับ">ตับ</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>17.00–19.00 น.</td>
+          <td>
+            <select name="m4" id="m4">
+              <option value="">— เลือก —</option>
+              <option value="ไต">ไต</option>
+              <option value="ม้าม">ม้าม</option>
+              <option value="ถุงน้ำดี">ถุงน้ำดี</option>
+              <option value="กระเพาะอาหาร">กระเพาะอาหาร</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <button class="ans-toggle" onclick="toggle('ansC')">📖 ดูเฉลยตอนที่ 3</button>
+    <div class="ans-box" id="ansC">
+      <p><b>01.00–03.00 น. → ตับ</b></p>
+      <p><b>07.00–09.00 น. → กระเพาะอาหาร</b></p>
+      <p><b>11.00–13.00 น. → หัวใจ</b></p>
+      <p><b>17.00–19.00 น. → ไต</b></p>
+    </div>
+
+    <!-- PART D: FILL IN -->
+    <h3 style="font-family:'Kanit',sans-serif; color:var(--night); margin-top:34px;">
+      ตอนที่ 4 — เติมคำในช่องว่าง (3 คะแนน)
+    </h3>
+    <div class="ex-card">
+      <div class="q-num">1.</div>
+      <div class="q-text">กลุ่มเซลล์ที่ควบคุมนาฬิกาชีวิตอยู่ในสมองส่วน ____________________</div>
+      <input class="fill-line" type="text" id="fill1" placeholder="พิมพ์คำตอบที่นี่...">
+      <div class="feedback-note" id="fb-fill1"></div>
+    </div>
+    <div class="ex-card">
+      <div class="q-num">2.</div>
+      <div class="q-text">ฮอร์โมนที่เกี่ยวข้องกับการนอนหลับและหลั่งผิดเวลาเมื่อเกิด Jet lag คือ ____________________</div>
+      <input class="fill-line" type="text" id="fill2" placeholder="พิมพ์คำตอบที่นี่...">
+      <div class="feedback-note" id="fb-fill2"></div>
+    </div>
+    <div class="ex-card">
+      <div class="q-num">3.</div>
+      <div class="q-text">เมื่อเปลี่ยนกะการทำงาน ควรหมุนกะไปในทิศทาง ____________________ เพื่อให้ปรับตัวได้ง่ายกว่า</div>
+      <input class="fill-line" type="text" id="fill3" placeholder="พิมพ์คำตอบที่นี่...">
+      <div class="feedback-note" id="fb-fill3"></div>
+    </div>
+
+    <button class="ans-toggle" onclick="toggle('ansD')">📖 ดูเฉลยตอนที่ 4</button>
+    <div class="ans-box" id="ansD">
+      <p><b>1.</b> ไฮโปทาลามัส (Hypothalamus) — บริเวณที่อยู่ของกลุ่มเซลล์ SCN</p>
+      <p><b>2.</b> เมลาโทนิน (Melatonin)</p>
+      <p><b>3.</b> หมุนไปข้างหน้าตามลำดับ คือ กะเช้า → กะบ่าย → กะดึก</p>
+    </div>
+
+    <!-- PART E: SHORT ANSWER -->
+    <h3 style="font-family:'Kanit',sans-serif; color:var(--night); margin-top:34px;">
+      ตอนที่ 5 — คำถามอธิบาย / ประยุกต์ใช้ (ครูตรวจเพิ่มเติม)
+    </h3>
+    <div class="ex-card">
+      <div class="q-num">1.</div>
+      <div class="q-text">นักเรียนที่นอนดึกทุกคืนแต่ต้องตื่นเช้าไปโรงเรียน จะส่งผลต่อนาฬิกาชีวิตอย่างไร และควรปรับพฤติกรรมอย่างไร? (อธิบาย 2-3 บรรทัด)</div>
+      <textarea class="fill-line" id="sa1" rows="3" style="resize:vertical;" placeholder="เขียนคำตอบของคุณที่นี่..."></textarea>
+    </div>
+    <div class="ex-card">
+      <div class="q-num">2.</div>
+      <div class="q-text">ถ้าเดินทางจากประเทศไทยไปประเทศที่อยู่ทาง "ตะวันตก" (เช่น ยุโรป) ควรเตรียมปรับนาฬิกาชีวิตล่วงหน้าอย่างไร?</div>
+      <textarea class="fill-line" id="sa2" rows="3" style="resize:vertical;" placeholder="เขียนคำตอบของคุณที่นี่..."></textarea>
+    </div>
+
+    <button class="ans-toggle" onclick="toggle('ansE')">📖 ดูแนวทางเฉลยตอนที่ 5</button>
+    <div class="ans-box" id="ansE">
+      <p><b>1.</b> การนอนดึกแล้วตื่นเช้าทำให้ระยะเวลานอนไม่เพียงพอและรอบนาฬิกาชีวิตคลาดเคลื่อนจากแสง–มืดตามธรรมชาติ
+        ส่งผลให้ร่างกายอ่อนเพลีย ตื่นตัวลดลง และการหลั่งฮอร์โมนผิดเวลา
+        แนวทางแก้ไข คือ ปรับเวลานอนให้ตรงกันทุกวันแม้วันหยุด ลดแสงจากหน้าจอก่อนนอน
+        และจัดห้องนอนให้มืดสงบ</p>
+      <p><b>2.</b> เดินทางไปทิศตะวันตก ควรค่อย ๆ ปรับเวลานอนให้ "ช้าลง" วันละประมาณ 1 ชั่วโมง
+        ติดต่อกัน 2–3 วันก่อนเดินทาง เพื่อให้นาฬิกาชีวิตค่อย ๆ ปรับเข้าสู่โซนเวลาใหม่
+        และนอนหลับพักผ่อนให้เพียงพอทั้งก่อนและหลังเดินทาง</p>
+    </div>
+
+    <!-- SUBMIT -->
+    <button class="check-all" id="submitBtn" onclick="gradeAndSubmit()">✅ ตรวจคำตอบ</button>
+
+    <div class="score-box" id="scoreBox">
+      <div class="score-label">คะแนนที่ได้ (ตอนที่ 1–4)</div>
+      <div class="score-num" id="scoreNum">0 / 18</div>
+      <div class="score-note">เฉลยทั้งหมดถูกเปิดให้ดูด้านบนแล้ว · ตอนที่ 5 ครูจะตรวจและให้คะแนนเพิ่มเติม<br>
+        💡 ถ่ายภาพหน้าจอนี้ (รวมชื่อ-เลขที่ด้านบน) ส่งให้ครูทาง LINE เพื่อบันทึกคะแนน
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    นาฬิกาชีวิต (Body Clock) · ใบความรู้และแบบฝึกหัดออนไลน์ · ใช้งานได้บนมือถือ
+  </footer>
+</div>
+
+<script>
+  // ตั้งค่าวันที่เริ่มต้นเป็นวันนี้
+  document.getElementById('stuDate').valueAsDate = new Date();
+
+  function toggle(id){
+    document.getElementById(id).classList.toggle('show');
+  }
+  function showAllAnswers(){
+    document.querySelectorAll('.ans-box').forEach(function(box){
+      box.classList.add('show');
+    });
+  }
+
+  // เฉลยปรนัย: index ของตัวเลือกที่ถูก (0=ก,1=ข,2=ค,3=ง)
+  const MC_ANSWERS = { q1:"1", q2:"2", q3:"1", q4:"2", q5:"1", q6:"1" };
+  // เฉลยถูก/ผิด
+  const TF_ANSWERS = { tf1:"T", tf2:"F", tf3:"F", tf4:"T", tf5:"T" };
+  // เฉลยจับคู่
+  const MATCH_ANSWERS = { m1:"ตับ", m2:"กระเพาะอาหาร", m3:"หัวใจ", m4:"ไต" };
+
+  function norm(s){
+    return (s || "").toString().trim().toLowerCase().replace(/\s+/g, "");
+  }
+  function checkFill1(v){
+    v = norm(v);
+    return v.includes("ไฮโปทาลามัส") || v.includes("hypothalamus");
+  }
+  function checkFill2(v){
+    v = norm(v);
+    return v.includes("เมลาโทนิน") || v.includes("melatonin");
+  }
+  function checkFill3(v){
+    v = norm(v);
+    return v.includes("ข้างหน้า") || v.includes("forward") ||
+           (v.includes("เช้า") && v.includes("ดึก"));
+  }
+
+  function gradeAndSubmit(){
+    // 1) ตรวจข้อมูลนักเรียน
+    const name = document.getElementById('stuName').value.trim();
+    const room = document.getElementById('stuRoom').value.trim();
+    const no   = document.getElementById('stuNo').value.trim();
+    const date = document.getElementById('stuDate').value;
+
+    if(!name || !room || !no || !date){
+      alert("กรุณากรอกชื่อ–นามสกุล, ชั้น/ห้อง, เลขที่ และวันที่ ให้ครบก่อนตรวจคำตอบ");
+      document.querySelector('.info-card').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    let score = 0;
+    const total = 18;
+    const detail = {};
+
+    // 2) ตอนที่ 1 — ปรนัย
+    Object.keys(MC_ANSWERS).forEach(function(q){
+      const sel = document.querySelector('input[name="'+q+'"]:checked');
+      const val = sel ? sel.value : "";
+      const correct = (val === MC_ANSWERS[q]);
+      if(correct) score++;
+      detail[q] = val;
+      // แสดงผลถูก/ผิดในตัวเลือก
+      document.querySelectorAll('input[name="'+q+'"]').forEach(function(input){
+        const label = input.closest('.opt');
+        label.classList.remove('correct','wrong');
+        if(input.value === MC_ANSWERS[q]) label.classList.add('correct');
+        else if(input.checked) label.classList.add('wrong');
+      });
+      const fb = document.getElementById('fb-'+q);
+      if(fb){
+        if(val === ""){ fb.textContent = "ยังไม่ได้เลือกคำตอบ"; fb.className = "feedback-note wrong"; }
+        else if(correct){ fb.textContent = "ถูกต้อง ✅"; fb.className = "feedback-note correct"; }
+        else { fb.textContent = "ไม่ถูกต้อง ❌"; fb.className = "feedback-note wrong"; }
+      }
+    });
+
+    // 3) ตอนที่ 2 — ถูก/ผิด
+    Object.keys(TF_ANSWERS).forEach(function(tf){
+      const sel = document.querySelector('input[name="'+tf+'"]:checked');
+      const val = sel ? sel.value : "";
+      const correct = (val === TF_ANSWERS[tf]);
+      if(correct) score++;
+      detail[tf] = val;
+      const row = document.getElementById('row-'+tf);
+      row.classList.remove('correct','wrong');
+      row.classList.add(val === "" ? 'wrong' : (correct ? 'correct' : 'wrong'));
+    });
+
+    // 4) ตอนที่ 3 — จับคู่
+    Object.keys(MATCH_ANSWERS).forEach(function(m){
+      const el = document.getElementById(m);
+      const val = el.value;
+      const correct = (val === MATCH_ANSWERS[m]);
+      if(correct) score++;
+      detail[m] = val;
+      el.classList.remove('correct','wrong');
+      el.classList.add(val === "" ? 'wrong' : (correct ? 'correct' : 'wrong'));
+    });
+
+    // 5) ตอนที่ 4 — เติมคำ
+    const f1 = document.getElementById('fill1').value;
+    const f2 = document.getElementById('fill2').value;
+    const f3 = document.getElementById('fill3').value;
+    const f1ok = checkFill1(f1);
+    const f2ok = checkFill2(f2);
+    const f3ok = checkFill3(f3);
+    if(f1ok) score++;
+    if(f2ok) score++;
+    if(f3ok) score++;
+    detail.fill1 = f1; detail.fill2 = f2; detail.fill3 = f3;
+
+    [['fill1',f1,f1ok],['fill2',f2,f2ok],['fill3',f3,f3ok]].forEach(function(item){
+      const input = document.getElementById(item[0]);
+      const fb = document.getElementById('fb-'+item[0]);
+      input.classList.remove('correct','wrong');
+      if(item[1].trim() === ""){ input.classList.add('wrong'); fb.textContent="ยังไม่ได้ตอบ"; fb.className="feedback-note wrong"; }
+      else if(item[2]){ input.classList.add('correct'); fb.textContent="ถูกต้อง ✅"; fb.className="feedback-note correct"; }
+      else { input.classList.add('wrong'); fb.textContent="ไม่ถูกต้อง ❌ (ดูเฉลยด้านล่าง)"; fb.className="feedback-note wrong"; }
+    });
+
+    // 6) ตอนที่ 5 — คำตอบอธิบาย (ไม่ตัดคะแนนอัตโนมัติ ครูตรวจเอง)
+
+    // 7) เปิดเฉลยทั้งหมด + แสดงคะแนน
+    showAllAnswers();
+    const scoreBox = document.getElementById('scoreBox');
+    document.getElementById('scoreNum').textContent = score + " / " + total;
+    scoreBox.classList.add('show');
+    scoreBox.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+</script>
+
+</body>
+</html>
